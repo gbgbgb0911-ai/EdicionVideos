@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 1 — Estilo escena 3</title>
+    <link rel="stylesheet" href="../assets/sis.css" />
+    <script src="../assets/gex-fx.js"></script>
+    <script src="../assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("../assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("../assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #sello { position: absolute; left: 70px; top: 250px; display: flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 999px; border: 5px solid #1fc4b8; font-weight: 800; font-size: 34px; letter-spacing: 0.12em; color: #ffffff; }
+      #sello i { width: 14px; height: 14px; border-radius: 50%; background: #fe6820; }
+      #ttl { position: absolute; left: 60px; right: 140px; top: 360px; text-align: center; font-weight: 800; font-size: 76px; line-height: 1; white-space: nowrap; }
+      #ttl .t { color: #1fc4b8; }
+      #ph { position: absolute; left: 290px; top: 500px; width: 420px; height: 860px; border-radius: 52px; border: 10px solid #ffffff; background: #eef4f3; overflow: hidden; }
+      #ph .nt { position: absolute; left: 50%; top: 14px; width: 120px; height: 22px; margin-left: -60px; border-radius: 11px; background: #ffffff; }
+      #pg { position: absolute; left: 22px; right: 22px; top: 54px; display: flex; flex-direction: column; gap: 18px; }
+      .b { border-radius: 18px; background: #c9d6d5; }
+      .b.dim { background: #e3eaea; }
+      #img { height: 250px; display: flex; align-items: center; justify-content: center; position: relative; }
+      #img svg { width: 110px; height: 110px; }
+      #img.hl { outline: 7px solid #1fc4b8; outline-offset: 6px; }
+      .ln { height: 26px; }
+      #pr { width: 46%; height: 50px; }
+      #btn { margin-top: 10px; height: 96px; border-radius: 26px; background: #0b958b; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 800; font-size: 36px; position: relative; }
+      #btn .ico { width: 58px; height: 58px; background: #ffffff; }
+      #rg { position: absolute; left: -16px; right: -16px; top: -16px; bottom: -16px; border-radius: 38px; border: 6px solid #1fc4b8; }
+      #bub { position: absolute; left: 470px; top: 840px; display: none; align-items: center; gap: 14px; padding: 18px 26px 18px 18px; border-radius: 30px 30px 30px 8px; background: #ffffff; color: #0b958b; font-weight: 800; font-size: 36px; white-space: nowrap; z-index: 5; }
+      #bub .ok { width: 58px; height: 58px; border-radius: 50%; background: #179a4a; display: flex; align-items: center; justify-content: center; }
+      #bub .ok svg { width: 34px; height: 34px; }
+      .sl { position: absolute; width: 12px; height: 90px; border-radius: 6px; background: #fe6820; transform: rotate(24deg); }
+      .sp { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #1fc4b8; }
+      #scr { position: absolute; left: 740px; top: 640px; width: 10px; height: 300px; border-radius: 5px; background: #ffffff; }
+      #scr i { position: absolute; left: 0; top: 70px; width: 10px; height: 90px; border-radius: 5px; background: #1fc4b8; }
+      body.B #ttl .a { display: none; } body:not(.B) #ttl .z { display: none; }
+      body.B #bub { display: flex; }
+      body.B #img { outline: none; } body.B #scr { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" style="width: 1080px; height: 1920px">
+      <div id="sello"><i></i>DÍA 1</div>
+      <div id="ttl"><span class="a">Un solo <span class="t">objetivo</span></span><span class="z">Te <span class="t">escribe.</span></span></div>
+      <div id="ph"><span class="nt"></span>
+        <div id="pg">
+          <div class="b dim hl" id="img"><svg viewBox="0 0 48 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="5"/><circle cx="17" cy="19" r="4"/><path d="M8 35l11-11 8 8 5-5 9 9"/></svg></div>
+          <div class="b dim ln" style="width: 86%"></div>
+          <div class="b dim ln" style="width: 64%"></div>
+          <div class="b dim" id="pr"></div>
+          <div id="btn"><span class="ico" data-ic="chat" data-col="#0b958b" data-sw="4.5"></span>Escríbeme<span id="rg"></span></div>
+          <div class="b dim ln" style="width: 76%; margin-top: 10px"></div>
+          <div class="b dim ln" style="width: 52%"></div>
+        </div></div>
+      <div id="scr"><i></i></div>
+      <div id="bub"><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span>¡Hola! Quiero info</div>
+      <span class="sl" style="left: 170px; top: 620px"></span><span class="sl" style="left: 820px; top: 1180px"></span>
+      <span class="sp" style="left: 200px; top: 1000px"></span><span class="sp" style="left: 800px; top: 540px"></span><span class="sp" style="left: 230px; top: 1300px"></span>
+    </div>
+    <script>GEX.icons(); if (location.hash === "#B") document.body.classList.add("B");</script>
+  </body>
+</html>
