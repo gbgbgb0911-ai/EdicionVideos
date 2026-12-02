@@ -2,6 +2,16 @@
 (function () {
   const G = window.GEX;
   const I = {
+    page: '<rect x="11" y="4" width="26" height="40" rx="4"/><path d="M16 11h16 M16 17h16 M16 23h10 M16 33h16"/>',
+    browser: '<rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40"/><circle cx="9" cy="12" r="0.5"/><circle cx="14" cy="12" r="0.5"/><path d="M10 23h12 M10 29h28 M10 34h20"/>',
+    panel: '<rect x="4" y="6" width="40" height="36" rx="4"/><path d="M16 6v36 M22 16h16 M22 24h16 M22 32h10 M8 14h4 M8 20h4 M8 26h4"/>',
+    tag: '<path d="M6 8h16l20 20-14 14L8 22Z"/><circle cx="15" cy="16" r="3"/><path d="M20 30l10-10"/>',
+    cap: '<path d="M4 18l20-9 20 9-20 9Z M12 22v10c0 3 6 6 12 6s12-3 12-6V22 M42 19v12"/>',
+    plate: '<circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><path d="M5 6v8a3 3 0 0 0 6 0V6 M8 6v36 M43 6c-4 3-4 12 0 14v22"/>',
+    gallery: '<rect x="4" y="8" width="40" height="32" rx="4"/><circle cx="16" cy="18" r="4"/><path d="M6 36l12-11 8 8 6-6 10 10"/>',
+    sheet: '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 16h36 M6 26h36 M18 6v36 M30 6v36"/>',
+    eyeoff: '<path d="M3 24c5-9 12-14 21-14s16 5 21 14c-5 9-12 14-21 14S8 33 3 24Z"/><circle cx="24" cy="24" r="6"/><path d="M8 8l32 32"/>',
+    finger: '<path d="M18 26V8a4 4 0 0 1 8 0v14 M26 20a4 4 0 0 1 8 0v4 M34 23a4 4 0 0 1 7 2v7c0 7-5 12-12 12h-3c-5 0-8-3-11-7l-6-8a4 4 0 0 1 6-5l3 4"/>',
     user: '<circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 9-13 16-13s14 4 16 13"/>',
     users: '<circle cx="18" cy="16" r="7"/><circle cx="34" cy="19" r="5.5"/><path d="M4 40c1.5-8 7-11 14-11s12.5 3 14 11 M33 29c6 0 10 3 11 9"/>',
     chat: '<path d="M7 9h34v23H22l-9 8v-8H7Z"/><path d="M15 18h18 M15 24h11"/>',
@@ -70,6 +80,15 @@
     bag: '<path d="M10 16h28l-3 26H13Z M17 16a7 7 0 0 1 14 0"/>',
     fwd: '<path d="M26 10l14 12-14 12v-7c-10 0-16 3-20 10 1-10 6-18 20-19Z"/>',
     money: '<rect x="4" y="12" width="40" height="24" rx="4"/><path d="M24 17v14 M28 20c-1-2-7-2-7 1s7 2 7 5-6 3-7 1"/>',
+  };
+  // Sello "DÍA X" de la serie (número editable en assets/dia.js).
+  G.sello = function (parent, tl, dur) {
+    const n = (window.GEX_DIA && window.GEX_DIA.n) || 1;
+    const el = document.createElement("div"); el.className = "sello"; el.id = "sello";
+    el.innerHTML = '<i></i><span>DÍA <b class="sn">' + n + "</b></span>";
+    parent.appendChild(el);
+    if (tl) tl.to(el.querySelector("i"), { scale: 0.5, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((dur || 4) / 0.45) - 1) }, 0);
+    return el;
   };
   // Reemplaza cada [data-ic] por su SVG (data-col = color del trazo, data-sw = grosor).
   G.icons = function (root) {

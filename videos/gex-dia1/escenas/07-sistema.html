@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 1 · 07 — Sistema (motion)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/sis.css" />
+    <script src="assets/gex-fx.js"></script>
+    <script src="assets/dia.js"></script>
+    <script src="assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/Outfit-500.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #ttl { position: absolute; left: 60px; right: 140px; top: 350px; height: 90px; }
+      #ttl .ln { position: absolute; left: 0; right: 0; top: 0; font-size: 68px; }
+      #sw { position: absolute; left: 240px; top: 540px; width: 520px; height: 460px; perspective: 1400px; }
+      #sw svg { position: absolute; left: 0; top: 0; width: 520px; height: 460px; }
+      #sw path, #sw rect, #sw line, #sw circle { fill: none; stroke: #ffffff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      #sw .t { stroke: #1fc4b8; }
+      #sw .o { stroke: #fe6820; }
+      #eo { position: absolute; left: 700px; top: 520px; width: 96px; height: 96px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; }
+      #eo svg { width: 60px; height: 60px; }
+      #pn { position: absolute; left: 120px; top: 500px; width: 760px; height: 720px; border-radius: 34px; background: #ffffff; overflow: hidden; }
+      #pn .bar { height: 70px; display: flex; align-items: center; gap: 10px; padding: 0 24px; border-bottom: 4px solid #dfe7e6; font-weight: 800; font-size: 28px; color: #0b958b; }
+      #pn .bar i { width: 14px; height: 14px; border-radius: 50%; background: #cfdcdb; }
+      #pn .bar i:nth-child(1) { background: #fe6820; } #pn .bar i:nth-child(2) { background: #1fc4b8; }
+      .md { margin: 18px 22px 0; padding: 16px 20px; border-radius: 22px; background: #eef4f3; color: #0b958b; }
+      .md h4 { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; margin-bottom: 12px; }
+      .md h4 .ico { width: 50px; height: 50px; background: #ffffff; }
+      .rw { display: flex; align-items: center; gap: 12px; height: 46px; margin-top: 8px; padding: 0 14px; border-radius: 12px; background: #ffffff; }
+      .rw i { display: block; height: 12px; border-radius: 6px; background: #c9d6d5; }
+      .rw .ok { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: #179a4a; display: flex; align-items: center; justify-content: center; }
+      .rw .ok svg { width: 22px; height: 22px; }
+      #bars { display: flex; align-items: flex-end; gap: 26px; height: 130px; padding: 0 20px; position: relative; }
+      #bars .br { flex: 1; height: 100%; border-radius: 12px 12px 4px 4px; background: #0b958b; transform-origin: 50% 100%; }
+      #bars .br.lo { background: #ea5a14; }
+      #al { position: absolute; right: 18px; top: -58px; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #ea5a14; color: #ffffff; font-weight: 800; font-size: 24px; }
+      #al .ico { width: 38px; height: 38px; background: #ffffff; }
+      #gn { display: flex; align-items: center; justify-content: space-between; }
+      #gn h4 { margin: 0; }
+      #cnt { font-weight: 800; font-size: 62px; color: #0b958b; font-variant-numeric: tabular-nums; }
+      .ob { position: absolute; top: 820px; width: 260px; height: 260px; border-radius: 30px; background: #ffffff; border: 8px solid #fe6820; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #0b958b; font-weight: 800; font-size: 36px; z-index: 6 !important; }
+      .ob .ico { width: 130px; height: 130px; background: #eef4f3; }
+      #nb { left: 130px; } #xl { left: 610px; }
+      #stk { position: absolute; left: 90px; top: 942px; width: 820px; height: 14px; border-radius: 7px; background: #1fc4b8; transform-origin: 0% 50%; z-index: 7 !important; }
+      #iri { position: absolute; left: 225px; top: 1285px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #0b958b; z-index: 30 !important; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="8.0" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene" class="scene clip" data-start="0" data-duration="8.0" data-track-index="0">
+        <div class="fx-layer" id="fx"></div>
+        <div id="ttl"><div class="ln" id="t1">Detrás del <span class="t">mostrador</span></div><div class="ln" id="t2">Lo usa <span class="t">tu equipo</span></div></div>
+        <div id="sw">
+          <svg id="front" viewBox="0 0 520 460"><path class="t" d="M40 120 L80 40 H440 L480 120 Z" /><path class="t" d="M40 120 q40 50 80 0 q40 50 80 0 q40 50 80 0 q40 50 80 0 q40 50 80 0" /><path d="M70 150 V430 H450 V150" /><rect x="110" y="200" width="150" height="120" rx="10" /><path d="M310 430 V230 H410 V430" /><line x1="20" y1="432" x2="500" y2="432" /></svg>
+          <svg id="back" viewBox="0 0 520 460"><path d="M70 40 H450 V430 H70 Z" /><line x1="100" y1="110" x2="250" y2="110" /><line x1="100" y1="180" x2="250" y2="180" /><line x1="100" y1="250" x2="250" y2="250" /><rect class="t" x="115" y="70" width="30" height="40" /><rect class="t" x="165" y="140" width="34" height="40" /><rect class="o" x="120" y="210" width="40" height="40" /><rect class="t" x="200" y="70" width="34" height="40" /><path class="t" d="M300 250 h110 v-70 h-110 Z M320 205 h70" /><path d="M40 330 H480 V430 H40 Z" /><line x1="20" y1="432" x2="500" y2="432" /></svg>
+        </div>
+        <span id="eo" data-ic="eyeoff" data-col="#ea5a14" data-sw="4.5"></span>
+        <div id="pn"><div class="bar"><i></i><i></i><i></i>&nbsp;Panel del negocio</div>
+          <div class="md" id="m1"><h4><span class="ico" data-ic="cart" data-sw="4.5"></span>Ventas</h4>
+            <div class="rw"><i style="width: 46%"></i><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span></div>
+            <div class="rw"><i style="width: 60%"></i><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span></div>
+            <div class="rw"><i style="width: 38%"></i><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span></div></div>
+          <div class="md" id="m2"><h4><span class="ico" data-ic="box" data-col="#ea5a14" data-sw="4.5"></span>Stock</h4>
+            <div id="bars"><span class="br" id="b1"></span><span class="br" id="b2"></span><span class="br lo" id="b3"></span><span class="br" id="b4"></span><span id="al"><span class="ico" data-ic="alert" data-col="#ea5a14" data-sw="5"></span>Stock bajo</span></div></div>
+          <div class="md" id="m3"><div id="gn"><h4><span class="ico" data-ic="coin" data-col="#179a4a" data-sw="4.5"></span>Ganancia de hoy</h4><span id="cnt">S/ 0</span></div></div>
+        </div>
+        <div class="ob" id="nb"><span class="ico" data-ic="book" data-col="#b86e00" data-sw="4.5"></span>Cuaderno</div>
+        <div class="ob" id="xl"><span class="ico" data-ic="sheet" data-col="#179a4a" data-sw="4.5"></span>Excel</div>
+        <span id="stk"></span>
+        <span class="sl" id="sl1" style="left: 80px; top: 640px"></span><span class="sl" id="sl2" style="left: 930px; top: 1150px"></span>
+        <span class="sp" id="sp1" style="left: 90px; top: 1040px"></span><span class="sp" id="sp2" style="left: 940px; top: 560px"></span>
+        <span id="iri"></span>
+      </section>
+      <audio id="s-in" src="assets/sfx/whoosh.wav" data-start="0.05" data-volume="0.4"></audio>
+      <audio id="s-eo" src="assets/sfx/pop.wav" data-start="1.45" data-volume="0.26"></audio>
+      <audio id="s-rw" src="assets/sfx/tick.wav" data-start="2.85" data-volume="0.24"></audio>
+      <audio id="s-ct" src="assets/sfx/shimmer.wav" data-start="5.0" data-volume="0.22"></audio>
+      <audio id="s-im" src="assets/sfx/impact.wav" data-start="6.25" data-volume="0.28"></audio>
+      <audio id="s-out" src="assets/sfx/whoosh-out.wav" data-start="7.3" data-volume="0.36"></audio>
+    </div>
+    <script>
+      GEX.icons();
+      const tl = gsap.timeline({ paused: true });
+      const D = 8.0;
+      const scene = document.getElementById("scene");
+      GEX.sello(scene, tl, D);
+      const T1 = GEX.split(document.getElementById("t1")), T2 = GEX.split(document.getElementById("t2"));
+      gsap.set(["#back", "#eo", "#pn", ".rw", "#al", ".ob", ".sp"], { autoAlpha: 0 });
+      gsap.set("#stk", { scaleX: 0 });
+      gsap.set(".br", { scaleY: 0.2 });
+      // 1 · el local gira 180° y muestra la trastienda
+      tl.fromTo("#sw", { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.05);
+      GEX.reveal(tl, T1.words, 0.2, "rise", { stagger: 0.1, duration: 0.36 });
+      tl.to("#front", { rotationY: 90, duration: 0.35, ease: "power2.in" }, 0.55);
+      tl.set("#front", { autoAlpha: 0 }, 0.9);
+      tl.set("#back", { autoAlpha: 1 }, 0.9);
+      tl.fromTo("#back", { rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 0.9);
+      tl.fromTo("#eo", { scale: 0, rotation: -90, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, 1.45);
+      tl.to("#eo", { y: -10, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 2 }, 1.8);
+      tl.to(T1.words, { y: -60, autoAlpha: 0, duration: 0.22, ease: "power3.in", stagger: 0.03 }, 1.9);
+      GEX.reveal(tl, T2.words, 2.1, "pop", { stagger: 0.1, duration: 0.36 });
+      // 2 · la trastienda se aplana en un panel con tres módulos
+      tl.to("#sw", { scaleY: 0.08, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 2.45);
+      tl.to("#eo", { scale: 0, duration: 0.2, ease: "back.in(2)" }, 2.45);
+      tl.set("#eo", { autoAlpha: 0 }, 2.66);
+      tl.fromTo("#pn", { scaleY: 0.1, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.3)", immediateRender: false }, 2.6);
+      tl.fromTo(".md", { x: -80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.08 }, 2.7);
+      // ventas: filas una tras otra
+      tl.fromTo(".rw", { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.25, immediateRender: false }, 2.85);
+      // stock: barras que se ajustan, una baja y parpadea
+      tl.to(".br", { scaleY: (i) => [0.85, 0.65, 0.9, 0.75][i], duration: 0.4, ease: "back.out(1.6)", stagger: 0.06 }, 3.7);
+      tl.to(".br", { scaleY: (i) => [0.7, 0.8, 0.18, 0.9][i], duration: 0.45, ease: "power3.inOut", stagger: 0.04 }, 4.15);
+      tl.fromTo("#al", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 4.5);
+      [4.6, 4.9, 5.2].forEach((t) => tl.to("#b3", { scaleX: 1.15, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1 }, t));
+      // ganancia de hoy: contador S/ 0 -> S/ 1,240
+      const cnt = document.getElementById("cnt"), C = { v: 0 };
+      tl.fromTo(C, { v: 0 }, { v: 1240, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: () => { cnt.textContent = "S/ " + Math.round(C.v).toLocaleString("en-US"); } }, 5.0);
+      GEX.punch(tl, "#cnt", 6.25, 1.15);
+      // 3 · sin cuadernos ni Excel
+      tl.to("#al", { scale: 0, duration: 0.15, ease: "back.in(2)" }, 6.35);
+      tl.set("#al", { autoAlpha: 0 }, 6.5);
+      tl.fromTo("#nb", { x: -500, rotation: -12, autoAlpha: 0 }, { x: 0, rotation: -5, autoAlpha: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 6.5);
+      tl.fromTo("#xl", { x: 500, rotation: 12, autoAlpha: 0 }, { x: 0, rotation: 5, autoAlpha: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 6.6);
+      tl.to("#stk", { scaleX: 1, duration: 0.25, ease: "power3.out" }, 7.0);
+      tl.to("#nb", { y: 1200, rotation: -40, duration: 0.55, ease: "power2.in" }, 7.3);
+      tl.to("#xl", { y: 1200, rotation: 40, duration: 0.55, ease: "power2.in" }, 7.35);
+      tl.to("#stk", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.25, ease: "power2.in" }, 7.4);
+      // ambiente
+      tl.fromTo(".sl", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, 0.3);
+      tl.to(".sl", { y: 26, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 6, stagger: 0.3 }, 0.6);
+      tl.fromTo(".sp", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.12, immediateRender: false }, 2.8);
+      tl.to(".sp", { y: -34, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 4, stagger: 0.2 }, 3.1);
+      // entrada: el círculo de la escena de cámara se cierra
+      tl.fromTo("#iri", { scale: 24, autoAlpha: 1 }, { scale: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out" }, 0);
+      tl.set("#iri", { autoAlpha: 0 }, 0.43);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 1 · 03 — Landing (motion)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/sis.css" />
+    <script src="assets/gex-fx.js"></script>
+    <script src="assets/dia.js"></script>
+    <script src="assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/Outfit-500.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #ttl { position: absolute; left: 60px; right: 140px; top: 360px; height: 90px; }
+      #ttl .ln { position: absolute; left: 0; right: 0; top: 0; font-size: 76px; }
+      #ph { position: absolute; left: 290px; top: 500px; width: 420px; height: 860px; border-radius: 52px; border: 10px solid #ffffff; background: #eef4f3; overflow: hidden; }
+      #ph .nt { position: absolute; left: 50%; top: 14px; width: 120px; height: 22px; margin-left: -60px; border-radius: 11px; background: #ffffff; }
+      #fl { position: absolute; left: 330px; top: 640px; width: 340px; height: 460px; border-radius: 18px; background: #ffffff; padding: 30px 26px; display: flex; flex-direction: column; gap: 16px; }
+      #fl i { display: block; height: 22px; border-radius: 11px; background: #c9d6d5; }
+      #fl .im { height: 170px; border-radius: 14px; background: #d6f3f0; }
+      #fl .bt { height: 54px; border-radius: 14px; background: #0b958b; }
+      #pg { position: absolute; left: 22px; right: 22px; top: 54px; display: flex; flex-direction: column; gap: 18px; }
+      .b { border-radius: 18px; background: #c9d6d5; }
+      #img { height: 250px; position: relative; overflow: hidden; }
+      #strip { position: absolute; left: 0; top: 0; width: 100%; }
+      #strip > div { height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+      #strip svg { width: 110px; height: 110px; }
+      #strip b { font-weight: 800; font-size: 30px; color: #0b958b; padding: 6px 18px; border-radius: 999px; background: #ffffff; }
+      #fr { position: absolute; left: 315px; top: 557px; width: 370px; height: 264px; border-radius: 24px; border: 7px solid #1fc4b8; z-index: 3 !important; }
+      .ln2 { height: 26px; }
+      #pr { width: 46%; height: 50px; }
+      #btn { margin-top: 10px; height: 96px; border-radius: 26px; background: #0b958b; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 800; font-size: 36px; position: relative; }
+      #btn .ico { width: 58px; height: 58px; background: #ffffff; }
+      #rg { position: absolute; left: 290px; top: 0; width: 420px; height: 128px; border-radius: 40px; border: 6px solid #1fc4b8; z-index: 2 !important; }
+      #scr { position: absolute; left: 740px; top: 640px; width: 10px; height: 300px; border-radius: 5px; background: #ffffff; }
+      #scr i { position: absolute; left: 0; top: 0; width: 10px; height: 90px; border-radius: 5px; background: #1fc4b8; }
+      #fg { position: absolute; left: 0; top: 0; width: 120px; height: 120px; z-index: 6 !important; }
+      #fg svg { width: 100%; height: 100%; }
+      #bub { position: absolute; left: 470px; top: 900px; display: flex; align-items: center; gap: 14px; padding: 18px 26px 18px 18px; border-radius: 30px 30px 30px 8px; background: #ffffff; color: #0b958b; font-weight: 800; font-size: 36px; white-space: nowrap; z-index: 5 !important; }
+      #bub .ok { width: 58px; height: 58px; border-radius: 50%; background: #179a4a; display: flex; align-items: center; justify-content: center; }
+      #bub .ok svg { width: 34px; height: 34px; }
+      #iri { position: absolute; left: 225px; top: 1285px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #0b958b; z-index: 30 !important; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="12.0" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene" class="scene clip" data-start="0" data-duration="12.0" data-track-index="0">
+        <div class="fx-layer" id="fx"></div>
+        <div id="ttl"><div class="ln" id="t1">Una sola <span class="t">página</span></div><div class="ln" id="t2">Un solo <span class="t">objetivo</span></div><div class="ln" id="t3">Te <span class="t">escribe.</span></div></div>
+        <div id="ph"><span class="nt"></span>
+          <div id="pg">
+            <div class="b" id="img"><div id="strip">
+              <div data-ic="gallery" data-col="#ffffff" data-sw="4"></div>
+              <div><span data-ic="tag" data-col="#ea5a14" data-sw="4"></span><b>Promoción</b></div>
+              <div><span data-ic="cap" data-col="#0b958b" data-sw="4"></span><b>Curso</b></div>
+              <div><span data-ic="plate" data-col="#179a4a" data-sw="4"></span><b>Plato estrella</b></div>
+            </div></div>
+            <div class="b ln2" style="width: 86%"></div>
+            <div class="b ln2" style="width: 64%"></div>
+            <div class="b" id="pr"></div>
+            <div id="btn"><span class="ico" data-ic="chat" data-col="#0b958b" data-sw="4.5"></span>Escríbeme</div>
+            <div class="b ln2" style="width: 76%; margin-top: 10px"></div>
+            <div class="b ln2" style="width: 52%"></div>
+            <div class="b ln2" style="width: 70%"></div>
+            <div class="b" style="height: 160px"></div>
+          </div></div>
+        <div id="fl"><div class="im"></div><i style="width: 80%"></i><i style="width: 60%"></i><i style="width: 40%"></i><div class="bt"></div></div>
+        <span id="fr"></span><span id="rg"></span>
+        <div id="scr"><i></i></div>
+        <div id="bub"><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span>¡Hola! Quiero info</div>
+        <span id="fg" data-ic="finger" data-col="#ffffff" data-sw="3.5"></span>
+        <span class="sl" id="sl1" style="left: 170px; top: 620px"></span><span class="sl" id="sl2" style="left: 820px; top: 1180px"></span>
+        <span class="sp" id="sp1" style="left: 200px; top: 1000px"></span><span class="sp" id="sp2" style="left: 800px; top: 540px"></span><span class="sp" id="sp3" style="left: 230px; top: 1300px"></span>
+        <span id="iri"></span>
+      </section>
+      <audio id="s-in" src="assets/sfx/whoosh.wav" data-start="0.05" data-volume="0.4"></audio>
+      <audio id="s-ph" src="assets/sfx/pop.wav" data-start="1.15" data-volume="0.26"></audio>
+      <audio id="s-obj" src="assets/sfx/ding.wav" data-start="2.4" data-volume="0.26"></audio>
+      <audio id="s-sw" src="assets/sfx/tick.wav" data-start="6.2" data-volume="0.24"></audio>
+      <audio id="s-tap" src="assets/sfx/click.wav" data-start="10.45" data-volume="0.3"></audio>
+      <audio id="s-ok" src="assets/sfx/success.wav" data-start="10.7" data-volume="0.26"></audio>
+    </div>
+    <script>
+      GEX.icons();
+      const tl = gsap.timeline({ paused: true });
+      const D = 12.0;
+      const scene = document.getElementById("scene");
+      GEX.sello(scene, tl, D);
+      const T = [1, 2, 3].map((i) => GEX.split(document.getElementById("t" + i)));
+      gsap.set(["#ph", "#fr", "#rg", "#bub", ".sp"], { autoAlpha: 0 });
+      gsap.set("#fg", { x: 1200, y: 2000, autoAlpha: 0 });
+      gsap.set("#fl", { rotation: -14, y: 60 });
+      // 1 · una sola página: volante -> celular
+      tl.fromTo("#fl", { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.05);
+      tl.to("#fl", { rotation: 0, y: 0, duration: 0.45, ease: "power3.out" }, 0.45);
+      GEX.reveal(tl, T[0].words, 0.25, "rise", { stagger: 0.1, duration: 0.36 });
+      tl.to("#fl", { width: 420, height: 860, x: -40, y: -140, borderRadius: 52, duration: 0.45, ease: "power3.inOut" }, 0.9);
+      tl.to("#fl > *", { autoAlpha: 0, duration: 0.15 }, 0.9);
+      tl.set("#ph", { autoAlpha: 1 }, 1.35);
+      tl.set("#fl", { autoAlpha: 0 }, 1.35);
+      tl.fromTo("#pg > *", { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.06 }, 1.35);
+      tl.fromTo("#scr", { scaleY: 0, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.3, ease: "power3.out" }, 1.6);
+      // 2 · un solo objetivo: scroll lento, todo se apaga menos el botón
+      tl.to(T[0].words, { y: -60, autoAlpha: 0, duration: 0.22, ease: "power3.in", stagger: 0.03 }, 2.15);
+      GEX.reveal(tl, T[1].words, 2.4, "pop", { stagger: 0.1, duration: 0.36 });
+      tl.to("#pg", { y: -70, duration: 3.6, ease: "sine.inOut" }, 2.2);
+      tl.to("#scr i", { y: 170, duration: 3.6, ease: "sine.inOut" }, 2.2);
+      tl.to(".b", { backgroundColor: "#e3eaea", duration: 0.35, ease: "power2.out" }, 2.5);
+      const btnTop = () => 500 + 10 + 54 + 250 + 18 + 26 + 18 + 26 + 18 + 50 + 18 + 10 - 16;
+      gsap.set("#rg", { top: btnTop() });
+      tl.to("#rg", { y: -70, duration: 3.6, ease: "sine.inOut" }, 2.2);
+      [2.6, 3.4, 4.2, 5.0, 5.8].forEach((t) => tl.fromTo("#rg", { scale: 0.96, borderWidth: 8, autoAlpha: 1 }, { scale: 1.12, borderWidth: 1, autoAlpha: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, t));
+      tl.set("#rg", { autoAlpha: 0 }, 6.4);
+      tl.to("#btn", { scale: 1.05, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 7 }, 2.6);
+      // producto específico: marco cian en la imagen
+      tl.to("#fr", { y: -70, duration: 3.6, ease: "sine.inOut" }, 2.2);
+      tl.fromTo("#fr", { scale: 1.25, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 4.8);
+      tl.to("#img", { backgroundColor: "#d6f3f0", duration: 0.3 }, 4.8);
+      // 3 · promoción / curso / plato estrella
+      const SI = gsap.utils.toArray("#strip > div");
+      gsap.set(SI.slice(1), { autoAlpha: 0 });
+      [[6.2, -250, 1], [7.4, -500, 2], [8.6, -750, 3]].forEach(([t, y, k]) => {
+        tl.set(SI[k], { autoAlpha: 1 }, t);
+        tl.set(SI[k - 1], { autoAlpha: 0 }, t + 0.42);
+        tl.to("#strip", { y, duration: 0.4, ease: "back.out(1.4)" }, t);
+        tl.fromTo("#fr", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + 0.1);
+      });
+      tl.to("#strip > div:nth-child(n+2) span", { rotation: 8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 11 }, 6.4);
+      // 4 · te contacta: dedo toca el botón -> burbuja
+      tl.set("#fg", { autoAlpha: 1 }, 9.95);
+      tl.to("#fg", { x: 470, y: btnTop() - 70 + 40, duration: 0.45, ease: "power3.out" }, 9.95);
+      tl.to("#fg", { scale: 0.85, duration: 0.08, ease: "sine.out", yoyo: true, repeat: 1, transformOrigin: "30% 10%" }, 10.45);
+      tl.to("#btn", { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1 }, 10.45);
+      gsap.set("#bub", { top: btnTop() - 70 + 10 });
+      tl.fromTo("#bub", { scale: 0.3, y: 0, autoAlpha: 0, transformOrigin: "20% 100%" }, { scale: 1, y: -170, autoAlpha: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 10.6);
+      tl.fromTo("#bub .ok", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 10.9);
+      tl.to("#fg", { x: 1200, y: 2000, duration: 0.4, ease: "power2.in" }, 10.8);
+      tl.set("#fg", { autoAlpha: 0 }, 11.2);
+      tl.to("#scr", { autoAlpha: 0, duration: 0.2 }, 10.5);
+      tl.to(T[1].words, { y: -60, autoAlpha: 0, duration: 0.22, ease: "power3.in", stagger: 0.03 }, 10.55);
+      GEX.reveal(tl, T[2].words, 10.8, "drop", { stagger: 0.12, duration: 0.45 });
+      tl.to("#bub", { y: -186, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 11.2);
+      // ambiente
+      tl.fromTo(".sl", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, 0.3);
+      tl.to(".sl", { y: 26, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 9, stagger: 0.3 }, 0.6);
+      tl.fromTo(".sp", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.12, immediateRender: false }, 1.6);
+      tl.to(".sp", { y: -36, x: 14, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 9, stagger: 0.2 }, 1.9);
+      tl.to("#ph", { rotation: 1.2, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.2);
+      // entrada: el círculo de la escena de cámara se cierra
+      tl.fromTo("#iri", { scale: 24, autoAlpha: 1 }, { scale: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out" }, 0);
+      tl.set("#iri", { autoAlpha: 0 }, 0.43);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

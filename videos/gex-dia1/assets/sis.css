@@ -204,3 +204,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .ln .t { color: #1fc4b8; }
 .ln .o { color: #fe6820; }
 .per > .bd { right: auto; left: 50%; margin-left: 28px; top: -8px; }
+
+/* ---------- serie "DÍA X" ---------- */
+.sello { position: absolute; left: 70px; top: 250px; display: flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 999px; border: 5px solid #1fc4b8; font-weight: 800; font-size: 34px; letter-spacing: 0.12em; color: #ffffff; white-space: nowrap; z-index: 20 !important; }
+.sello i { width: 14px; height: 14px; border-radius: 50%; background: #fe6820; flex: none; }
+.dcard { display: inline-flex; align-items: center; gap: 22px; padding: 22px 34px; border-radius: 30px; border: 6px solid #1fc4b8; font-weight: 800; white-space: nowrap; }
+.dcard .dn { font-size: 54px; color: #1fc4b8; letter-spacing: 0.06em; }
+.dcard .ar { font-size: 54px; color: #fe6820; }
+.dcard .dt { font-size: 50px; color: #ffffff; }
