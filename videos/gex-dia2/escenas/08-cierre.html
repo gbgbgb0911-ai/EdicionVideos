@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 2 · 08 — Cierre, día 3 y logo (overlay)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/sis.css" />
+    <script src="assets/gex-fx.js"></script>
+    <script src="assets/dia.js"></script>
+    <script src="assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/Outfit-500.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #q { position: absolute; left: 60px; right: 140px; top: 1180px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+      #q .ln { font-size: 72px; }
+      #cw { position: absolute; left: 60px; right: 140px; top: 1170px; display: flex; justify-content: center; }
+      .dcard { flex-direction: column; gap: 10px; padding: 26px 46px; }
+      .dcard .r1 { display: flex; align-items: center; gap: 20px; }
+      #lgw { position: absolute; left: 60px; right: 140px; top: 1200px; display: flex; justify-content: center; }
+      #lg { position: relative; display: inline-flex; align-items: center; padding: 18px 40px; border-radius: 30px; background: #ffffff; }
+      #lg img { display: block; width: 300px; }
+      #fl { position: absolute; left: 50%; top: 50%; width: 460px; height: 200px; margin: -100px 0 0 -230px; border-radius: 40px; border: 8px solid #1fc4b8; }
+      .ry { position: absolute; left: 50%; top: 50%; width: 10px; height: 60px; margin: -30px 0 0 -5px; border-radius: 5px; background: #1fc4b8; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="4.0" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene" class="scene clip" data-start="0" data-duration="4.0" data-track-index="0">
+        <div id="cw"><div class="dcard" id="dc"><div class="r1"><span class="dn">DÍA <b id="dsig"></b></span><span class="ar">→</span></div><span class="dt" id="dtema"></span></div></div>
+        <div id="lgw"><span class="ry"></span><span class="ry"></span><span class="ry"></span><span class="ry"></span><span class="ry"></span><span class="ry"></span><span class="ry"></span><span class="ry"></span><div id="lg"><img src="assets/logo-v2/gex-full.png" alt="GEX" /><span id="fl"></span></div></div>
+        <span class="sl" id="sl1" style="left: 100px; top: 1150px"></span><span class="sl" id="sl2" style="left: 870px; top: 1380px"></span>
+      </section>
+      <audio id="s-dc" src="assets/sfx/whoosh.wav" data-start="0.03" data-volume="0.34"></audio>
+      <audio id="s-se" src="assets/sfx/tick.wav" data-start="0.8" data-volume="0.26"></audio>
+      <audio id="s-lg" src="assets/sfx/impact.wav" data-start="2.55" data-volume="0.3"></audio>
+      <audio id="s-sh" src="assets/sfx/shimmer.wav" data-start="2.75" data-volume="0.24"></audio>
+    </div>
+    <script>
+      GEX.icons();
+      const tl = gsap.timeline({ paused: true });
+      const D = 4.0;
+      const C = window.GEX_DIA || { n: 1, sig: 2, tema: "" };
+      document.getElementById("dsig").textContent = C.sig;
+      document.getElementById("dtema").textContent = C.tema;
+      const scene = document.getElementById("scene");
+      const sello = GEX.sello(scene, tl, D), sn = sello.querySelector(".sn");
+      gsap.set(["#dc", "#lg", "#fl", ".ry"], { autoAlpha: 0 });
+      // 1 · en el día 2: dominio y hosting (el sello gira y cambia de número)
+            tl.fromTo("#dc", { y: 80, scale: 0.6, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.8)", immediateRender: false }, 0.05);
+      tl.fromTo(".dcard .ar", { x: -20 }, { x: 10, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.5);
+      tl.to(sello, { rotationX: 360, duration: 0.6, ease: "power2.inOut" }, 0.5);
+      const P = { v: 0 };
+      tl.fromTo(P, { v: 0 }, { v: 1, duration: 0.02, immediateRender: false, onUpdate: () => { sn.textContent = P.v > 0.5 ? C.sig : C.n; } }, 0.8);
+      GEX.punch(tl, sello, 1.1, 1.15);
+      tl.to("#dc", { y: -8, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.3);
+      // 3 · de GEX: sale la tarjeta, entra el logo con destello cian
+      tl.to("#dc", { y: -60, scale: 0.8, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 2.25);
+      tl.fromTo("#lg", { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(2)", immediateRender: false }, 2.5);
+      tl.fromTo("#fl", { scale: 0.9, borderWidth: 10, autoAlpha: 1 }, { scale: 1.35, borderWidth: 0, autoAlpha: 1, duration: 0.5, ease: "circ.out", immediateRender: false }, 2.6);
+      tl.set("#fl", { autoAlpha: 0 }, 3.12);
+      const ang = (i) => (i * 45 * Math.PI) / 180;
+      tl.fromTo(".ry", { rotation: (i) => i * 45, x: 0, y: 0, scaleY: 0.3, autoAlpha: 1 }, { x: (i) => Math.sin(ang(i)) * 260, y: (i) => -Math.cos(ang(i)) * 160, scaleY: 1, autoAlpha: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 2.6);
+      tl.to(".ry", { scaleY: 0, duration: 0.2, ease: "power2.in" }, 3.0);
+      tl.set(".ry", { autoAlpha: 0 }, 3.22);
+      tl.to("#lg", { y: -6, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.2);
+      tl.fromTo(".sl", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, 0.2);
+      tl.to(".sl", { y: 22, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.3 }, 0.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

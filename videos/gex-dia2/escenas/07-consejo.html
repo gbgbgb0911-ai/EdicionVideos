@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 2 · 07 — Consejo (overlay cámara)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/sis.css" />
+    <script src="assets/gex-fx.js"></script>
+    <script src="assets/dia.js"></script>
+    <script src="assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/Outfit-500.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #tgw { position: absolute; left: 60px; right: 140px; top: 1080px; display: flex; justify-content: center; }
+      #tg { font-size: 40px; padding: 12px 30px 12px 14px; }
+      #tg .ico { width: 52px; height: 52px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+      #tg .ico svg { width: 34px; height: 34px; }
+      #hr { position: absolute; left: 150px; top: 1200px; display: flex; align-items: center; gap: 30px; }
+      #sv { position: relative; width: 160px; height: 160px; border-radius: 36px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none; }
+      #sv > svg { width: 110px; height: 110px; }
+      #wr { position: absolute; right: -18px; bottom: -18px; width: 70px; height: 70px; border-radius: 50%; background: #ea5a14; border: 5px solid #ffffff; display: flex; align-items: center; justify-content: center; }
+      #wr svg { width: 40px; height: 40px; }
+      #hx .ln { font-size: 56px; text-align: left; }
+      .bar { position: absolute; left: 190px; top: 1180px; width: 620px; height: 116px; border-radius: 58px; background: #ffffff; display: flex; align-items: center; gap: 16px; padding: 0 26px 0 18px; color: #0b958b; font-weight: 800; font-size: 50px; white-space: nowrap; }
+      .bar .gl { width: 76px; height: 76px; border-radius: 50%; background: #eef4f3; display: flex; align-items: center; justify-content: center; flex: none; }
+      .bar .gl svg { width: 46px; height: 46px; }
+      #stp { position: absolute; left: 400px; top: 1300px; display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 14px; border-radius: 18px; border: 8px solid #fe6820; background: #ffffff; color: #ea5a14; font-weight: 800; font-size: 50px; letter-spacing: 0.06em; white-space: nowrap; z-index: 4 !important; }
+      #stp .ok { width: 60px; height: 60px; border-radius: 50%; background: #179a4a; display: flex; align-items: center; justify-content: center; }
+      #stp .ok svg { width: 36px; height: 36px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="9.0" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene" class="scene clip" data-start="0" data-duration="9.0" data-track-index="0">
+        <div id="tgw"><span class="chip" id="tg"><span class="ico" data-ic="bulb" data-col="#0b958b" data-sw="4.5"></span>CONSEJO</span></div>
+        <div id="hr"><div id="sv"><span style="display: contents" data-ic="server" data-sw="4"></span><span id="wr" data-ic="tool" data-col="#ffffff" data-sw="4.5"></span></div><div id="hx"><div class="ln" id="h1"><span class="t">Hosting:</span></div><div class="ln" id="h2">te lo administran</div></div></div>
+        <div class="bar" id="b1"><span class="gl" data-ic="search" data-sw="5"></span>tunegocio.com</div>
+        <div id="stp"><span class="ok" data-ic="check" data-col="#ffffff" data-sw="6"></span>A TU NOMBRE</div>
+        <span class="sl" id="sl1" style="left: 100px; top: 1080px"></span><span class="sl" id="sl2" style="left: 880px; top: 1400px"></span>
+        <span class="sp" id="sp1" style="left: 120px; top: 1440px"></span><span class="sp" id="sp2" style="left: 870px; top: 1120px"></span>
+      </section>
+      <audio id="s-tg" src="assets/sfx/pop.wav" data-start="0.05" data-volume="0.26"></audio>
+      <audio id="s-hr" src="assets/sfx/whoosh.wav" data-start="1.0" data-volume="0.32"></audio>
+      <audio id="s-wr" src="assets/sfx/click.wav" data-start="1.7" data-volume="0.26"></audio>
+      <audio id="s-bar" src="assets/sfx/whoosh.wav" data-start="4.6" data-volume="0.3"></audio>
+      <audio id="s-stp" src="assets/sfx/impact.wav" data-start="5.85" data-volume="0.32"></audio>
+    </div>
+    <script>
+      GEX.icons();
+      const tl = gsap.timeline({ paused: true });
+      const D = 9.0;
+      const scene = document.getElementById("scene");
+      GEX.sello(scene, tl, D);
+      const H1 = GEX.split(document.getElementById("h1")), H2 = GEX.split(document.getElementById("h2"));
+      gsap.set(["#sv", "#wr", "#b1", "#stp", ".sp"], { autoAlpha: 0 });
+      // 1 · y un consejo
+      tl.fromTo("#tg", { y: 40, scale: 0.4, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2.4)" }, 0.05);
+      tl.fromTo("#tg .ico svg", { rotation: -30 }, { rotation: 0, duration: 0.4, ease: "back.out(3)" }, 0.2);
+      tl.to("#tg .ico", { scale: 1.15, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.6);
+      // 2 · el hosting te lo puede administrar quien te hace la web
+      tl.fromTo("#sv", { x: -200, rotation: -15, autoAlpha: 0 }, { x: 0, rotation: 0, autoAlpha: 1, duration: 0.42, ease: "back.out(1.8)", immediateRender: false }, 1.0);
+      GEX.reveal(tl, H1.words, 1.2, "rise", { stagger: 0.1, duration: 0.34 });
+      GEX.reveal(tl, H2.words, 1.6, "rise", { stagger: 0.1, duration: 0.34 });
+      tl.fromTo("#wr", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 1.7);
+      tl.to("#wr svg", { rotation: -35, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 7 }, 2.0);
+      tl.to("#sv", { y: -8, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.4);
+      // 3 · el dominio... a tu nombre: sale lo anterior, entra el letrero y cae la estampa
+      GEX.scatter(tl, ["#tgw", "#sv", "#hx"], 4.3, 241);
+      tl.fromTo("#b1", { y: 120, scale: 0.6, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.8)", immediateRender: false }, 4.6);
+      tl.set("#stp", { autoAlpha: 1 }, 5.55);
+      tl.fromTo("#stp", { scale: 2.4, rotation: -24, y: -120 }, { scale: 1, rotation: -8, y: 0, duration: 0.3, ease: "power4.in", immediateRender: false }, 5.55);
+      tl.to("#stp", { keyframes: [{ scale: 1.12, duration: 0.08 }, { scale: 1, duration: 0.22 }], ease: "sine.out" }, 5.85);
+      tl.to("#b1", { y: 10, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 5.85);
+      tl.fromTo("#stp .ok", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 6.0);
+      tl.to(["#b1", "#stp"], { y: "-=8", duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 2, stagger: 0.1 }, 6.6);
+      // ambiente
+      tl.fromTo(".sl", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, 0.3);
+      tl.to(".sl", { y: 24, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 7, stagger: 0.3 }, 0.6);
+      tl.fromTo(".sp", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.12, immediateRender: false }, 1.2);
+      tl.to(".sp", { y: -30, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 6, stagger: 0.2 }, 1.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

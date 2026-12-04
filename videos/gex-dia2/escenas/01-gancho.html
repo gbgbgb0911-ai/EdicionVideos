@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Día 2 · 01 — Gancho (overlay cámara)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/sis.css" />
+    <script src="assets/gex-fx.js"></script>
+    <script src="assets/dia.js"></script>
+    <script src="assets/sis.js"></script>
+    <style>
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/Outfit-500.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 700; src: url("assets/fonts/Outfit-700.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/Outfit-800.woff2") format("woff2"); }
+      #big { position: absolute; left: 60px; right: 140px; top: 1110px; text-align: center; font-weight: 800; font-size: 200px; line-height: 1; letter-spacing: 0.04em; color: #1fc4b8; white-space: nowrap; }
+      #big span { display: inline-block; }
+      #sub { position: absolute; left: 60px; right: 140px; top: 1340px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+      #sub .ln { font-size: 54px; }
+      .pl { position: absolute; left: 500px; height: 110px; display: flex; align-items: center; padding: 0 44px; border-radius: 999px; font-weight: 800; font-size: 56px; white-space: nowrap; }
+      #p1 { top: 1180px; background: #0b958b; } #p2 { top: 1330px; background: #ea5a14; }
+      .cn { position: absolute; width: 86px; height: 86px; border-radius: 50%; border: 6px solid #1fc4b8; color: #1fc4b8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 34px; z-index: 4 !important; }
+      .cn .q { position: absolute; font-size: 56px; color: #ffffff; }
+      #c1 { left: 590px; top: 1120px; } #c2 { left: 580px; top: 1270px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="10.0" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene" class="scene clip" data-start="0" data-duration="10.0" data-track-index="0">
+        <div id="big"><span id="bg">DÍA <b class="sn"></b></span></div>
+        <div id="sub"><div class="ln" id="s1">Lo básico antes de</div><div class="ln" id="s2"><span class="t">tu web o sistema</span></div></div>
+        <div class="pl" id="p1">Dominio</div>
+        <div class="pl" id="p2">Hosting</div>
+        <span class="cn" id="c1"><span class="s">S/</span><span class="q">?</span></span>
+        <span class="cn" id="c2"><span class="s">S/</span><span class="q">?</span></span>
+        <span class="sl" id="sl1" style="left: 110px; top: 1170px"></span><span class="sl" id="sl2" style="left: 860px; top: 1380px"></span>
+        <span class="sp" id="sp1" style="left: 130px; top: 1420px"></span><span class="sp" id="sp2" style="left: 880px; top: 1150px"></span>
+      </section>
+      <audio id="s-big" src="assets/sfx/impact.wav" data-start="0.05" data-volume="0.32"></audio>
+      <audio id="s-sello" src="assets/sfx/whoosh.wav" data-start="4.2" data-volume="0.34"></audio>
+      <audio id="s-pl" src="assets/sfx/pop.wav" data-start="4.6" data-volume="0.24"></audio>
+      <audio id="s-cn" src="assets/sfx/tick.wav" data-start="6.85" data-volume="0.26"></audio>
+      <audio id="s-q" src="assets/sfx/ding.wav" data-start="8.1" data-volume="0.26"></audio>
+      <audio id="s-out" src="assets/sfx/whoosh-out.wav" data-start="9.5" data-volume="0.32"></audio>
+    </div>
+    <script>
+      GEX.icons();
+      const tl = gsap.timeline({ paused: true });
+      const D = 10.0;
+      const scene = document.getElementById("scene");
+      const N = (window.GEX_DIA && window.GEX_DIA.n) || 1;
+      document.querySelectorAll(".sn").forEach((e) => (e.textContent = N));
+      const sello = GEX.sello(scene, null);
+      tl.to(sello.querySelector("i"), { scale: 0.5, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 10 }, 5.0);
+      const S1 = GEX.split(document.getElementById("s1")), S2 = GEX.split(document.getElementById("s2"));
+      gsap.set(".pl", { xPercent: -50 });
+      gsap.set([".pl", ".cn", ".cn .q", sello, ".sp"], { autoAlpha: 0 });
+      // 1 · "DÍA 2" enorme, golpe 140% -> 100%
+      tl.fromTo("#bg", { scale: 1.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.05);
+      tl.to("#bg", { keyframes: [{ scale: 1.05, duration: 0.12 }, { scale: 1, duration: 0.25 }] }, 0.55);
+      tl.to("#bg", { y: -8, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.2);
+      // 2 · lo básico antes de tu web o sistema; "DÍA 2" viaja a la esquina
+      GEX.reveal(tl, S1.words, 1.05, "rise", { stagger: 0.1, duration: 0.34 });
+      GEX.reveal(tl, S2.words, 1.8, "rise", { stagger: 0.12, duration: 0.34 });
+      const bb = document.getElementById("bg").getBoundingClientRect(), sb = sello.getBoundingClientRect();
+      tl.to("#bg", { x: sb.left + sb.width / 2 - (bb.left + bb.width / 2), y: sb.top + sb.height / 2 - (bb.top + bb.height / 2), scale: (sb.height * 0.55) / bb.height, duration: 0.5, ease: "power3.inOut" }, 4.2);
+      tl.set("#bg", { autoAlpha: 0 }, 4.7);
+      tl.fromTo(sello, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, 4.68);
+      tl.to(S1.words.concat(S2.words), { autoAlpha: 0, duration: 0.3, ease: "power1.out" }, 4.25);
+      // 3 · dominio y hosting
+      [["#p1", 4.6], ["#p2", 5.3]].forEach(([id, t]) => tl.fromTo(id, { y: 220, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, t));
+      tl.to(".pl", { y: -6, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.15 }, 5.8);
+      // 4 · que vas a pagar: cae una moneda sobre cada píldora
+      tl.fromTo(".cn", { y: -320, rotation: -90, autoAlpha: 0 }, { y: 0, rotation: 0, autoAlpha: 1, duration: 0.45, ease: "bounce.out", stagger: 0.25, immediateRender: false }, 6.5);
+      tl.to(".pl", { y: 8, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.25 }, 6.85);
+      tl.to(".cn", { rotationY: 360, duration: 0.6, ease: "power2.inOut", stagger: 0.15 }, 7.3);
+      // 5 · casi nadie te explica: las monedas se vuelven "?" y laten una vez
+      tl.set(".cn .s", { autoAlpha: 0 }, 8.05);
+      tl.set(".cn .q", { autoAlpha: 1 }, 8.05);
+      tl.fromTo(".cn", { scale: 0.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.08 }, 8.05);
+      tl.to(".cn", { keyframes: [{ scale: 1.25, duration: 0.15 }, { scale: 1, duration: 0.3 }], ease: "sine.inOut", stagger: 0.08 }, 8.5);
+      tl.to(".cn .q", { rotation: 14, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 8.9);
+      tl.to([".pl", ".cn"], { autoAlpha: 0, duration: 0.4, ease: "power1.out", stagger: 0.05 }, 9.5);
+      // ambiente
+      tl.fromTo(".sl", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, 0.3);
+      tl.to(".sl", { y: 26, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 8, stagger: 0.3 }, 0.6);
+      tl.fromTo(".sp", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.12, immediateRender: false }, 1.4);
+      tl.to(".sp", { y: -30, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 7, stagger: 0.2 }, 1.7);
+      tl.to([".sl", ".sp"], { autoAlpha: 0, duration: 0.3 }, 9.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
