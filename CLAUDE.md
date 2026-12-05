@@ -1,6 +1,6 @@
 # EdicionVideos
 
-Motion graphics con HyperFrames (`videos/<proyecto>/`). Editor del usuario: CapCut. Marca: GEX (teal `#1fc4b8` / `#039991`, naranja `#fe6820`, fuente Outfit, logo en `videos/gex-motion/assets/logo-v2/`).
+Motion graphics con HyperFrames (`videos/<proyecto>/`). Editor del usuario: CapCut. Marca: GEX. **Guía completa y tokens en `marca/`** (`GEX-MARCA.md`, `gex-tokens.css`, `gex-tokens.json`, fuentes Outfit, logo). Resumen: teal `#1fc4b8` (acento sobre negro) / `#0b958b` (relleno con texto blanco), naranja `#fe6820` (acento) / `#ea5a14` (relleno), fuente Outfit. Proyecto nuevo: copiar `videos/_plantilla-gex/`.
 
 ## Formato de entrega (obligatorio)
 

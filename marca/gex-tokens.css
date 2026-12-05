@@ -1,0 +1,21 @@
+/* GEX — tokens de marca (fuente única de verdad). Importar en cada proyecto. */
+:root {
+  /* Marca */
+  --gex-teal-hi: #1fc4b8;   /* acento sobre negro: líneas, texto destacado, anillos, sello */
+  --gex-teal: #0b958b;      /* relleno sólido con texto blanco encima; texto sobre blanco */
+  --gex-teal-oficial: #039991; /* teal oscuro oficial (solo sobre fondos claros, nunca sobre negro) */
+  --gex-orange-hi: #fe6820; /* acento sobre negro: diagonales "/", chispas, punto del sello */
+  --gex-orange: #ea5a14;    /* relleno sólido con texto blanco (píldoras, tags, badges) */
+  /* Apoyo */
+  --gex-green: #179a4a;     /* check / confirmación / WhatsApp */
+  --gex-amber: #b86e00;     /* aviso suave */
+  --gex-grey: #6f807f;      /* estado apagado / deshabilitado */
+  /* Neutros de UI (tarjetas blancas sobre negro) */
+  --gex-white: #ffffff;
+  --gex-soft: #eef4f3;      /* fondo de bloques dentro de tarjetas */
+  --gex-line: #dfe7e6;      /* separadores, barras de wireframe */
+  --gex-ink: #12403c;       /* texto largo sobre blanco */
+  --gex-black: #000000;     /* fondo de render (se quita en CapCut) */
+  /* Tipografía */
+  --gex-font: "Outfit", sans-serif; /* 800 títulos · 700 UI · 500 texto */
+}

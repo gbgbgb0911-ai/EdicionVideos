@@ -1,0 +1,20 @@
+{
+  "marca": "GEX",
+  "colores": {
+    "teal-hi":      { "hex": "#1fc4b8", "rgb": [31, 196, 184],  "uso": "Acento sobre negro: líneas, texto destacado, anillos, sello" },
+    "teal":         { "hex": "#0b958b", "rgb": [11, 149, 139],  "uso": "Relleno sólido con texto blanco; texto sobre blanco" },
+    "teal-oficial": { "hex": "#039991", "rgb": [3, 153, 145],   "uso": "Teal oscuro oficial; solo sobre fondos claros" },
+    "orange-hi":    { "hex": "#fe6820", "rgb": [254, 104, 32],  "uso": "Acento sobre negro: diagonales, chispas, punto del sello" },
+    "orange":       { "hex": "#ea5a14", "rgb": [234, 90, 20],   "uso": "Relleno sólido con texto blanco: píldoras, tags" },
+    "green":        { "hex": "#179a4a", "rgb": [23, 154, 74],   "uso": "Check, confirmación, WhatsApp" },
+    "amber":        { "hex": "#b86e00", "rgb": [184, 110, 0],   "uso": "Aviso suave" },
+    "grey":         { "hex": "#6f807f", "rgb": [111, 128, 127], "uso": "Estado apagado" },
+    "white":        { "hex": "#ffffff", "rgb": [255, 255, 255], "uso": "Texto sobre negro, tarjetas UI" },
+    "soft":         { "hex": "#eef4f3", "rgb": [238, 244, 243], "uso": "Bloques dentro de tarjetas" },
+    "line":         { "hex": "#dfe7e6", "rgb": [223, 231, 230], "uso": "Separadores, wireframe" },
+    "ink":          { "hex": "#12403c", "rgb": [18, 64, 60],    "uso": "Texto largo sobre blanco" },
+    "black":        { "hex": "#000000", "rgb": [0, 0, 0],       "uso": "Fondo de render (se quita en CapCut)" }
+  },
+  "tipografia": { "familia": "Outfit", "pesos": { "titulos": 800, "ui": 700, "texto": 500 } },
+  "logo": "marca/logo/gex-full.png"
+}
