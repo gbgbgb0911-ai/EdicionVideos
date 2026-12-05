@@ -26,3 +26,12 @@ Motion graphics con HyperFrames (`videos/<proyecto>/`). Editor del usuario: CapC
 - Menos es más: no sonar en cada micro-animación; 3–6 sonidos por escena. No apilar >2 al mismo tiempo.
 - Volumen moderado (`data-volume` 0.25–0.5; whoosh ≤0.5). El video lleva la voz del usuario encima.
 - Prohibido: ondas cuadradas/sierra, ataques secos, ruido blanco crudo, tonos 8-bit.
+
+## Flujo de trabajo (scripts en `tools-shared/`)
+
+- Cada proyecto: `videos/<proyecto>/` con `escenas/*.html`, `tools/qa.sh` (check + snapshot), `tools/mk.sh` (cabecera), `assets/` (sis.css, sis.js, sfx, logo).
+- QA de una escena: `cd videos/<proyecto> && tools/qa.sh escenas/<x>.html "1.0,3.0"` y mirar `snapshots/<x>/contact-sheet.jpg`.
+- Render de todo el proyecto: `tools-shared/render-proyecto.sh videos/<proyecto> <prefijo> "<patrón escenas sobre cámara>"`.
+- Previa con recuadro "CÁMARA": `tools-shared/previa.sh videos/<proyecto> <prefijo>` (requiere ffmpeg).
+- Serie "DÍA X": copiar el proyecto del día anterior y editar solo `assets/dia.js` (ver `PLANTILLA-DIA.md`).
+- Requisitos locales: Git, Node.js 20+, ffmpeg, Python 3 (para `tools/sfx_premium.py`).
